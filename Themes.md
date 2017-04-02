@@ -41,6 +41,7 @@ The rgb notation may follow the following formats:
 Lines can also be commented using a hash symbol (`#`).
 
 Here is an example using comments and all the types:
+
      Hex color:
     number.foreground = #6897BB
      rgb color:
