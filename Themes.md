@@ -42,20 +42,20 @@ Lines can also be commented using a hash symbol (`#`).
 
 Here is an example using comments and all the types:
 
-     Hex color:
+    # Hex color:
     number.foreground = #6897BB
-     rgb color:
+    # rgb color:
     General.foreground = rgb( 187, 187, 187 )
-     rgba color:
+    # rgba color:
     ImageViewer.crosshair = rgb( 255, 255, 255, 0.25 )
-     Boolean:
+    # Boolean:
     comment.italic = true
-     Integer:
+    # Integer:
     Explorer.item.height = 25
-     Float:
+    # Float:
     Tooltip.opacity = 0.5
-     Reference:
+    # Reference:
     Explorer.icon.foreground = @General.foreground
-     String:
+    # String:
     Explorer.item.selectionStyle = LINE_LEFT
 
