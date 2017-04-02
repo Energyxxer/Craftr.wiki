@@ -68,6 +68,10 @@ Following is a list of supported languages with both their token types and token
 5. **~is_annotation**: Refers to multiple identifiers that make up an annotation. (`@Promise("static")`)
 6. **~string_literal.escape**: Refers to escaped characters within a string literal. ("C: **\ \** Desktop") (I couldn't get this one to format properly, sorry)
 
+
+---
+
+
 # JSON Syntax
 
 ## Token types:
