@@ -4,21 +4,21 @@ There are two types of themes for Craftr:
 * **Syntax themes**: This is the second type of theme. This customizes the color and format of the syntax highlighter for different languages. At the moment there is support for Craftr Syntax and JSON Syntax. Within the .jar file, they are stored in `/resources/themes/syntax`.
 
 This is a (WIP) comprehensive guide on how to write your own themes:
----
+
 # Switching GUI themes
 To choose a theme within Craftr, you must do the following:
 1. Go to Window > Settings
 2. Select the Appearance section
 3. Press the button under "GUI Theme". It should display a list of available GUI themes. Select the theme you want to enable.
 4. Press OK.
----
+
 # Creating a theme file
 To create a file for a theme of any type, its extension should be .properties, and it should be located in the appropriate directory within the .jar file (See above, types of themes). The name of the file should be its display name.
----
+
 # Registering a theme
 For the theme to appear in the GUI Theme selection menu, it should be registered on the indexes file. For this, navigate to /resources/indexes.txt (in Craftr.jar). Under the "GUI Themes" section (Or the "Syntax Themes" section if you're willing to add a syntax theme instead), add the exact file name for your theme, without the extension, preceded by a dash.
 After that, save and relaunch Craftr.
----
+
 # Theme properties syntax
 A typical line in a .properties file is made up of the following structure:
 `<key> = <value>`
@@ -41,20 +41,20 @@ The rgb notation may follow the following formats:
 Lines can also be commented using a hash symbol (`#`).
 
 Here is an example using comments and all the types:
-    # Hex color:
+     Hex color:
     number.foreground = #6897BB
-    # rgb color:
+     rgb color:
     General.foreground = rgb( 187, 187, 187 )
-    # rgba color:
+     rgba color:
     ImageViewer.crosshair = rgb( 255, 255, 255, 0.25 )
-    # Boolean:
+     Boolean:
     comment.italic = true
-    # Integer:
+     Integer:
     Explorer.item.height = 25
-    # Float:
+     Float:
     Tooltip.opacity = 0.5
-    # Reference:
+     Reference:
     Explorer.icon.foreground = @General.foreground
-    # String:
+     String:
     Explorer.item.selectionStyle = LINE_LEFT
----
+
