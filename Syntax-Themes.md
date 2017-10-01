@@ -34,7 +34,7 @@ Another special, more advanced property for syntax themes is a parser property (
 
     $unit_component.variable.inner.variable_declaration_list.variable_declaration.variable_name.foreground = #9876aa
 
-Meaning that inside a `unit_component` (structure for methods and variables), then inside `variable` (a variable), then inside `inner`, then inside `variable_declaration_list` (the list of variable name/value pairs), inside `variable_declaration` (one name/value pair), the token with name `variable_name` will be styled with a purple color.
+Meaning that inside a `unit_component` (structure for methods and fields), then inside `variable` (a variable), then inside `inner`, then inside `variable_declaration_list` (the list of variable name/value pairs), inside `variable_declaration` (one name/value pair), the token with name `variable_name` will be styled with a purple color.
 This type of property is very advanced, and requires an understanding of how the parser functions. If you'd like to see the full structure of a Craftr file, you can take a look at the declaration for all the language productions [in this class](https://github.com/Energyxxer/Craftr/blob/master/craftr-lang/src/main/java/com/energyxxer/craftrlang/compiler/parsing/CraftrProductions.java).
 
 Following is a list of supported languages with both their token types and token attributes:
