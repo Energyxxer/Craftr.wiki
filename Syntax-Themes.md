@@ -30,6 +30,13 @@ Example:
 
 `is_entity` specifies that the token represents an entity, albeit being treated as an identifier internally by the compiler. However, one would usually want to see these with a different color to let the user know that this is a default entity.
 
+Another special, more advanced property for syntax themes is a parser property (which is exclusive to Craftr files). These are more context-dependent and can format certain tokens based on where in a Craftr file it is. For example, if you would like all field names to be a different color, you could use the following:
+
+    $unit_component.variable.inner.variable_declaration_list.variable_declaration.variable_name.foreground = #9876aa
+
+Meaning that inside a `unit_component` (structure for methods and variables), then inside `variable` (a variable), then inside `inner`, then inside `variable_declaration_list` (the list of variable name/value pairs), inside `variable_declaration` (one name/value pair), the token with name `variable_name` will be styled with a purple color.
+This type of property is very advanced, and requires an understanding of how the parser functions. If you'd like to see the full structure of a Craftr file, you can take a look at the declaration for all the language productions [in this class](https://github.com/Energyxxer/Craftr/blob/master/craftr-lang/src/main/java/com/energyxxer/craftrlang/compiler/parsing/CraftrProductions.java).
+
 Following is a list of supported languages with both their token types and token attributes:
 
 # Craftr Syntax
@@ -76,7 +83,7 @@ Following is a list of supported languages with both their token types and token
 
 ## Token types:
 
-1. **string_literal**: A string literal. ("Hello World!"`...)
+1. **string_literal**: A string literal. (`"Hello World!"`...)
 2. **number**: An integer or floating point number. (5, 5.0...)
 3. **boolean**: A boolean value (true, false)
 4. **brace**: A curly brace or square brace. (`{`, `}`, `[`, `]`)
