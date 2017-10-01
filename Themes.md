@@ -1,7 +1,7 @@
-Themes are a customization tool for Craftr's look and feel. These consist of .properties files within the Craftr .jar (and soon within the Craftr directory).
+Themes are a customization tool for Craftr's look and feel. These consist of .properties files within the Craftr resources directory.
 There are two types of themes for Craftr: 
-* **GUI Themes**: This is what one usually thinks of when someone says "Theme". This customizes the look and feel of the program's interface. It can modify window component colors, font, component size, etc. Within the .jar file, they are stored in `/resources/themes/gui`.
-* **Syntax themes**: This is the second type of theme. This customizes the color and format of the syntax highlighter for different languages. At the moment there is support for Craftr Syntax and JSON Syntax. Within the .jar file, they are stored in `/resources/themes/syntax`.
+* **GUI Themes**: This is what one usually thinks of when someone says "Theme". This customizes the look and feel of the program's interface. It can modify window component colors, font, component size, etc. Within the Craftr directory, they are stored in `/resources/themes/gui`.
+* **Syntax themes**: This is the second type of theme. This customizes the color and format of the syntax highlighter for different languages. At the moment there is support for Craftr Syntax and JSON Syntax. Within the Craftr directory, they are stored in `/resources/themes/syntax`.
 
 This is a (WIP) comprehensive guide on how to write your own themes:
 
@@ -13,11 +13,11 @@ To choose a theme within Craftr, you must do the following:
 4. Press OK.
 
 # Creating a theme file
-To create a file for a theme of any type, its extension should be .properties, and it should be located in the appropriate directory within the .jar file (See above, types of themes). The name of the file should be its display name.
+To create a file for a theme of any type, its extension should be .properties, and it should be located in the appropriate directory within the main Craftr directory. The Craftr directory is located at the user home, usually at `C:\\Users\[COMPUTER NAME]\Craftr`. Inside this folder, create a new `resources` folder (if it doesn't already exist).
 
-# Registering a theme
-For the theme to appear in the GUI Theme selection menu, it should be registered on the indexes file. For this, navigate to /resources/indexes.txt (in Craftr.jar). Under the "GUI Themes" section (Or the "Syntax Themes" section if you're willing to add a syntax theme instead), add the exact file name for your theme, without the extension, preceded by a dash.
-After that, save and relaunch Craftr.
+Inside this `resources` folder, create a new folder called `gui` (or `syntax` if you're willing to add a syntax theme instead), and place your .properties file inside that newly created folder. If you've done it correctly, go to Craftr select your theme in the settings.
+
+If you make changes to your theme while Craftr is open, simply press Ctrl+T to refresh the theme without having to deselect and select in the settings dialog.
 
 # Theme properties syntax
 A typical line in a .properties file is made up of the following structure:
@@ -28,6 +28,7 @@ Values, however, aren't just strings, as they usually are in other systems that 
 1. **Color**: A value can represent a color. This is what you'll be using the most. Color values come in two notations: hex notation and rgb notation. A hex color may be of the following formats:
 * `#XXX`
 * `#XXXXXX`
+
 The rgb notation may follow the following formats:
 * `rgb(R, G, B)` where R, G and B are red, green and blue values, respectively, in a [0,255] range, inclusive.
 * `rgb(R, G, B, A)` where R, G, B and A are red, green, blue and alpha values, respectively. RGB values are specified in a [0,255] range, inclusive, whereas the alpha value is specified in a [0,1] range, inclusive.
@@ -58,4 +59,3 @@ Here is an example using comments and all the types:
     Explorer.icon.foreground = @General.foreground
     # String:
     Explorer.item.selectionStyle = LINE_LEFT
-
